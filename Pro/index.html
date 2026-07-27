@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CareerLens AI — Career Readiness Copilot</title>
+    <meta name="description" content="AI-powered career readiness copilot. Upload or paste your resume to get instant match scores, skill gap analysis, and personalized roadmaps." />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js">
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js">
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js">
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js">
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js">
+    </script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+    <!-- AURORA BACKGROUND -->
+    <div class="aurora-bg" aria-hidden="true"></div>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toast-container" role="region" aria-label="Notifications"></div>
+
+    <!-- COMPARE MODAL -->
+    <div id="compare-modal" class="hidden"></div>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <header class="nav-glass">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="nav-logo">CL</div>
+                <span class="nav-brand">CareerLens<span class="gradient-text"> AI</span></span>
+                <span id="nav-api-badge" class="api-badge" style="margin-left:0.5rem">
+                    <span class="dot"></span> Local
+                </span>
+            </div>
+            <div class="nav-center">
+                <button class="nav-link active" data-nav="view-home">Home</button>
+                <button class="nav-link" data-nav="view-analyze">Analyze</button>
+                <button class="nav-link" data-nav="view-history">History</button>
+                <button class="nav-link" data-nav="view-settings">Settings</button>
+            </div>
+            <div class="nav-right">
+                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme">☀️</button>
+                <button class="nav-analyze-btn" data-nav="view-analyze">✦ Analyze</button>
+                <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle menu">☰</button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="mobile-menu-dropdown">
+            <button class="nav-link active" data-nav="view-home">Home</button>
+            <button class="nav-link" data-nav="view-analyze">Analyze</button>
+            <button class="nav-link" data-nav="view-history">History</button>
+            <button class="nav-link" data-nav="view-settings">Settings</button>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main>
+
+        <!-- HOME -->
+        <section id="view-home">
+            <div class="hero-section">
+                <div class="hero-badge">
+                    <span class="hero-badge-dot"></span>
+                    Powered by Gemini
+                </div>
+                <h1 class="hero-title">
+                    Analyze your skills,<br />
+                    <span class="gradient-text">land your dream job</span>
+                </h1>
+                <p class="hero-sub">
+                    Upload or paste your resume. CareerLens AI scores your match,
+                    identifies skill gaps, and builds a personalized learning roadmap — in seconds.
+                </p>
+                <div class="hero-actions">
+                    <button id="hero-cta-btn" class="btn-primary">✦ Analyze My Resume — Free</button>
+                    <button id="btn-try-sample" class="btn-ghost">▶ Try Sample Data</button>
+                </div>
+                <div class="hero-features">
+                    <span>✓ No signup required</span>
+                    <span>✓ 100% frontend — no data stored on servers</span>
+                    <span>✓ Export PDF report</span>
+                    <span>✓ Upload PDF / DOCX / TXT</span>
+                </div>
+            </div>
+
+            <div class="page-max-w mx-auto px-4 pb-24">
+                <div class="feature-grid">
+                    <div class="glass-card feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Role‑Aware Match Score</h3>
+                        <p>Weighted scoring based on the job role – DevOps, Data Science, Frontend, etc. No more penalizing you for unrelated skills.</p>
+                    </div>
+                    <div class="glass-card feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Skill Gap Analysis</h3>
+                        <p>Visual radar and bar charts show exactly which skills you have and which ones you need to develop.</p>
+                    </div>
+                    <div class="glass-card feature-card">
+                        <div class="feature-icon">✍️</div>
+                        <h3>Resume Rewriter</h3>
+                        <p>AI rewrites your bullet points with action verbs, metrics, and keywords that pass ATS systems.</p>
+                    </div>
+                    <div class="glass-card feature-card">
+                        <div class="feature-icon">🗺️</div>
+                        <h3>Skill Roadmap</h3>
+                        <p>Personalized learning paths for every missing skill with real resources and project ideas.</p>
+                    </div>
+                    <div class="glass-card feature-card">
+                        <div class="feature-icon">📈</div>
+                        <h3>Progress Tracking</h3>
+                        <p>Compare analyses over time to see how your match score improves as you level up your skills.</p>
+                    </div>
+                    <div class="glass-card feature-card">
+                        <div class="feature-icon">📄</div>
+                        <h3>PDF Export</h3>
+                        <p>Export your full career report as a professionally formatted PDF to share or keep for reference.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANALYZE -->
+        <section id="view-analyze" class="hidden page-max-w mx-auto px-4 py-12">
+            <div class="section-header">
+                <h2>Analyze Your Career Fit</h2>
+                <p>Upload your resume or paste it below. Then add the job description.</p>
+            </div>
+
+            <!-- Resume Upload -->
+            <div class="glass-card upload-card">
+                <h3>📄 Upload or Paste Resume</h3>
+                <div class="resume-upload-grid">
+                    <div>
+                        <div id="drop-zone" class="drop-zone">
+                            <div class="icon">📤</div>
+                            <p><strong>Upload Resume</strong></p>
+                            <p class="sub">PDF · DOCX · TXT (max 5MB)</p>
+                            <input type="file" id="file-input" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" style="display:none" />
+                            <div id="upload-progress" class="file-upload-progress hidden">
+                                <div class="bar" id="progress-bar"></div>
+                            </div>
+                            <div id="file-status" class="file-status"></div>
+                        </div>
+                        <div class="upload-actions">
+                            <button id="btn-upload-pdf" class="btn-ghost btn-sm">📄 PDF</button>
+                            <button id="btn-upload-docx" class="btn-ghost btn-sm">📝 DOCX</button>
+                            <button id="btn-upload-txt" class="btn-ghost btn-sm">📃 TXT</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="input-label">Or paste resume text:</label>
+                        <textarea id="resume-input" class="cl-textarea" rows="6" placeholder="Paste your full resume text here..."></textarea>
+                        <div class="input-actions">
+                            <span id="resume-word-count" class="word-count">0 words</span>
+                            <button id="btn-clear-resume" class="btn-danger btn-sm">Clear</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="resume-preview-section" class="hidden preview-section">
+                    <div class="preview-header">
+                        <span>📋 Extracted Resume Preview</span>
+                        <button id="btn-edit-preview" class="btn-ghost btn-sm">✏️ Edit</button>
+                    </div>
+                    <div id="resume-preview" class="resume-preview"></div>
+                </div>
+            </div>
+
+            <!-- Job Description -->
+            <div class="glass-card input-card">
+                <div class="input-header">
+                    <label class="input-label">💼 Job Description</label>
+                    <span id="jd-word-count" class="word-count">0 words</span>
+                </div>
+                <textarea id="jd-input" class="cl-textarea" rows="8" placeholder="Paste the job description here..."></textarea>
+            </div>
+
+            <!-- API Key -->
+            <div class="glass-card api-card">
+                <label class="input-label">🔑 Gemini API Key <span class="optional">(optional — stored locally)</span></label>
+                <div class="api-input-row">
+                    <input type="password" id="api-key-input" class="cl-input" placeholder="AIzaSy..." />
+                    <a href="https://aistudio.google.com/app/apikey" target="_blank" class="btn-ghost btn-sm">Get free key ↗</a>
+                </div>
+            </div>
+
+            <div class="analyze-actions">
+                <button id="analyze-btn" class="btn-primary btn-lg">✨ Analyze My Profile</button>
+                <p class="hint">Analysis takes 10–30 seconds</p>
+            </div>
+
+            <div id="loading-section" class="hidden loading-container">
+                <div class="glass-card loading-card">
+                    <div class="spinner"></div>
+                    <h3>Analyzing your profile...</h3>
+                    <div id="analysis-steps" class="analysis-steps"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESULTS -->
+        <section id="view-results" class="hidden page-max-w mx-auto px-4 py-8">
+            <div class="results-header">
+                <div>
+                    <h2>Your Career Analysis</h2>
+                    <p id="analysis-mode-label" class="mode-label">AI-powered insights</p>
+                </div>
+                <div class="results-actions">
+                    <button id="btn-back-analyze" class="btn-ghost btn-sm">← Re-analyze</button>
+                    <button id="export-pdf-btn" class="btn-primary btn-sm">📄 Export PDF</button>
+                    <button id="btn-view-history" class="btn-ghost btn-sm">History →</button>
+                </div>
+            </div>
+
+            <!-- Score Cards -->
+            <div class="score-grid">
+                <div class="glass-card score-card">
+                    <div class="score-ring-wrap">
+                        <canvas id="chart-match" width="112" height="112"></canvas>
+                        <div class="score-ring-inner">
+                            <span id="score-number" class="score-number">0%</span>
+                        </div>
+                    </div>
+                    <p class="score-label">Match Score</p>
+                    <p id="score-label-text" class="score-sub"></p>
+                </div>
+                <div class="glass-card score-card">
+                    <div class="score-ring-wrap">
+                        <canvas id="chart-ats" width="112" height="112"></canvas>
+                        <div class="score-ring-inner">
+                            <span id="score-ats-pct" class="score-number">—</span>
+                        </div>
+                    </div>
+                    <p class="score-label">ATS Score</p>
+                    <p id="ats-explanation" class="score-sub"></p>
+                </div>
+                <div class="glass-card score-card">
+                    <div class="score-ring-wrap">
+                        <canvas id="chart-quality" width="112" height="112"></canvas>
+                        <div class="score-ring-inner">
+                            <span id="score-quality-pct" class="score-number">—</span>
+                        </div>
+                    </div>
+                    <p class="score-label">Quality Score</p>
+                    <p id="quality-explanation" class="score-sub"></p>
+                </div>
+                <div class="glass-card score-card readiness-card">
+                    <div id="readiness-score" class="readiness-number">0%</div>
+                    <p class="score-label">Career Readiness</p>
+                    <p id="readiness-note" class="score-sub">Based on skill categories</p>
+                </div>
+            </div>
+
+            <!-- Score Breakdown -->
+            <div class="glass-card breakdown-card">
+                <h3>Score Breakdown</h3>
+                <div id="score-breakdown"><p class="empty-state">Run an analysis to see category scores.</p></div>
+            </div>
+
+            <!-- AI Summary -->
+            <div class="glass-card summary-card">
+                <h3>AI Summary</h3>
+                <div id="result-summary" class="summary-content"></div>
+            </div>
+
+            <!-- Skill Gaps -->
+            <div class="glass-card gaps-card">
+                <h3>Skill Gaps by Priority</h3>
+                <div class="gaps-grid">
+                    <div>
+                        <p class="gap-label critical">🔴 Critical Missing</p>
+                        <div id="missing-critical" class="gap-tags"></div>
+                    </div>
+                    <div>
+                        <p class="gap-label important">🟡 Important Missing</p>
+                        <div id="missing-important" class="gap-tags"></div>
+                    </div>
+                    <div>
+                        <p class="gap-label bonus">🟢 Nice-to-Have Present</p>
+                        <div id="bonus-skills" class="gap-tags"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="glass-card tabs-container">
+                <div class="tabs-nav">
+                    <button class="tab-btn tab-active" data-tab="tab-skills">📊 Skills</button>
+                    <button class="tab-btn" data-tab="tab-improvements">✍️ Improvements</button>
+                    <button class="tab-btn" data-tab="tab-roadmap">🗺️ Roadmap</button>
+                    <button class="tab-btn" data-tab="tab-strengths">💪 Strengths & Gaps</button>
+                    <button class="tab-btn" data-tab="tab-resources">📚 Resources</button>
+                    <button class="tab-btn" data-tab="tab-skill-roadmap">🎯 Skill Roadmap</button>
+                </div>
+
+                <div id="tab-skills" class="tab-panel">
+                    <div class="charts-grid">
+                        <div class="glass-card chart-card">
+                            <h3>Skill Radar</h3>
+                            <div class="chart-wrap"><canvas id="chart-radar"></canvas></div>
+                        </div>
+                        <div class="glass-card chart-card">
+                            <h3>Skill Confidence</h3>
+                            <div class="chart-wrap"><canvas id="chart-bar"></canvas></div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card growth-card">
+                        <h3>Skill Growth Roadmap</h3>
+                        <div id="growth-roadmap" class="growth-items"></div>
+                    </div>
+
+                    <div class="skills-grid">
+                        <div class="glass-card present-card">
+                            <h3>✓ Present Skills</h3>
+                            <div id="skills-present" class="skill-tags"></div>
+                        </div>
+                        <div class="glass-card missing-card">
+                            <h3>✗ Missing Skills</h3>
+                            <div id="skills-missing" class="skill-tags"></div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card keyword-card">
+                        <div class="keyword-header">
+                            <h3>⚠ ATS Keyword Suggestions</h3>
+                            <button id="add-keywords-btn" class="btn-primary btn-sm">+ Add Keywords to Resume</button>
+                        </div>
+                        <div id="missing-keywords" class="keyword-tags"></div>
+                        <div id="keyword-preview" class="hidden keyword-preview">
+                            <p>Preview:</p>
+                            <div id="keyword-before" class="bullet-before"></div>
+                            <div id="keyword-after" class="bullet-after"></div>
+                            <button id="apply-keywords-btn" class="btn-primary btn-sm">Apply to Resume</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-improvements" class="tab-panel hidden">
+                    <div id="improvements-container" class="improvements-list"></div>
+                </div>
+
+                <div id="tab-roadmap" class="tab-panel hidden">
+                    <div id="roadmap-container"></div>
+                </div>
+
+                <div id="tab-strengths" class="tab-panel hidden">
+                    <div class="strengths-grid">
+                        <div class="glass-card strengths-card">
+                            <h3>✓ Strengths</h3>
+                            <div id="strengths-list"></div>
+                        </div>
+                        <div class="glass-card weaknesses-card">
+                            <h3>⚠ Areas to Improve</h3>
+                            <div id="weaknesses-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-resources" class="tab-panel hidden">
+                    <div id="resources-container" class="resources-grid"></div>
+                </div>
+
+                <div id="tab-skill-roadmap" class="tab-panel hidden">
+                    <div id="skill-roadmap-container" class="skill-roadmap-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HISTORY -->
+        <section id="view-history" class="hidden page-max-w mx-auto px-4 py-8">
+            <div class="history-header">
+                <div>
+                    <h2>Analysis History</h2>
+                    <p id="storage-info" class="storage-info">Loading...</p>
+                </div>
+                <button id="btn-cancel-compare" class="btn-ghost btn-sm hidden">Cancel Compare</button>
+            </div>
+
+            <div class="glass-card progress-card">
+                <h3>Score Progress</h3>
+                <div id="progress-summary"></div>
+                <div class="chart-wrap"><canvas id="chart-progress"></canvas></div>
+            </div>
+
+            <div id="history-grid" class="history-grid"></div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="view-settings" class="hidden page-max-w mx-auto px-4 py-8">
+            <div class="settings-container">
+                <h2>Settings</h2>
+
+                <div class="glass-card settings-card">
+                    <h3>Gemini API Key</h3>
+                    <p class="settings-desc">Stored locally in your browser. <a href="https://aistudio.google.com/app/apikey" target="_blank">Get a free key ↗</a></p>
+                    <div class="settings-row">
+                        <input type="password" id="settings-api-key" class="cl-input" placeholder="AIzaSy..." />
+                        <button id="toggle-key-visibility" class="btn-ghost btn-sm">👁</button>
+                        <button id="test-api-btn" class="btn-secondary btn-sm">🔌 Test API</button>
+                    </div>
+                    <div id="api-status" class="api-status"></div>
+                    <div id="api-model-info" class="api-model-info"></div>
+                </div>
+
+                <div class="glass-card settings-card">
+                    <h3>Appearance</h3>
+                    <select id="settings-theme" class="cl-select">
+                        <option value="dark">🌙 Dark Mode</option>
+                        <option value="light">☀️ Light Mode</option>
+                    </select>
+                </div>
+
+                <div class="glass-card settings-card">
+                    <h3>Data & Storage</h3>
+                    <p class="settings-desc">All data is stored locally in your browser's localStorage.</p>
+                    <button id="settings-clear-btn" class="btn-danger">🗑 Clear All Data</button>
+                </div>
+
+                <button id="settings-save-btn" class="btn-primary btn-full">Save Settings</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <div class="page-max-w mx-auto">© 2025 CareerLens AI — Built with HTML, CSS, JS &amp; Gemini AI. Your data stays in your browser.</div>
+    </footer>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script src="js/storage.js"></script>
+    <script src="js/gemini.js"></script>
+    <script src="js/resources.js"></script>
+    <script src="js/scoring.js"></script>
+    <script src="js/localEngine.js"></script>
+    <script src="js/resumeParser.js"></script>
+    <script src="js/analyzer.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+/* ================================================================
+   THEME SYSTEM – CSS Variables
+   ================================================================ */
+
+:root {
+  /* Default (dark) theme */
+  --bg-body: #0B1020;
+  --bg-card: #151B2E;
+  --bg-input: #0d1326;
+  --bg-nav: rgba(11, 16, 32, 0.92);
+  --bg-dropzone: rgba(255, 255, 255, 0.03);
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+
+  --border-color: rgba(255, 255, 255, 0.08);
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+
+  --primary: #7C3AED;
+  --primary-hover: #6D28D9;
+  --primary-glow: rgba(124, 58, 237, 0.3);
+  --secondary: #06B6D4;
+
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+
+  --chart-grid: rgba(255, 255, 255, 0.08);
+  --chart-label: #94A3B8;
+
+  --badge-present: #14532d;
+  --badge-present-text: #86efac;
+  --badge-missing: #450a0a;
+  --badge-missing-text: #fca5a5;
+  --badge-keyword: #451a03;
+  --badge-keyword-text: #fcd34d;
+  --badge-critical: #450a0a;
+  --badge-critical-text: #fca5a5;
+  --badge-important: #451a03;
+  --badge-important-text: #fcd34d;
+  --badge-nice: #14532d;
+  --badge-nice-text: #86efac;
+
+  --radius: 1rem;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Light theme overrides */
+[data-theme="light"] {
+  --bg-body: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --bg-input: #F1F5F9;
+  --bg-nav: rgba(255, 255, 255, 0.92);
+  --bg-dropzone: rgba(0, 0, 0, 0.02);
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+
+  --border-color: #E2E8F0;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+
+  --primary: #6D28D9;
+  --primary-hover: #5B21B6;
+  --primary-glow: rgba(109, 40, 217, 0.3);
+  --secondary: #0891B2;
+
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+
+  --chart-grid: rgba(0, 0, 0, 0.06);
+  --chart-label: #64748B;
+
+  --badge-present: #dcfce7;
+  --badge-present-text: #166534;
+  --badge-missing: #fee2e2;
+  --badge-missing-text: #991b1b;
+  --badge-keyword: #fef3c7;
+  --badge-keyword-text: #92400e;
+  --badge-critical: #fee2e2;
+  --badge-critical-text: #991b1b;
+  --badge-important: #fef3c7;
+  --badge-important-text: #92400e;
+  --badge-nice: #dcfce7;
+  --badge-nice-text: #166534;
+}
